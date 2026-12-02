@@ -47,6 +47,7 @@ nav button {
   border: 1px solid #7662a8;
   padding: 10px 12px;
   border-radius: 8px;
+  cursor: pointer;
 }
 
 nav button:hover {
@@ -60,13 +61,8 @@ main {
   padding: 18px;
 }
 
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
+.page { display: none; }
+.page.active { display: block; }
 
 .card {
   background: white;
@@ -142,12 +138,10 @@ footer {
       Une plateforme communautaire destinée
       aux utilisateurs de Pi Network.
     </p>
-    <button class="action"
-      onclick="showPage('decouvrir')">
+    <button class="action" onclick="showPage('decouvrir')">
       Découvrir Pi Network
     </button>
-    <button class="action"
-      onclick="showPage('communaute')">
+    <button class="action" onclick="showPage('communaute')">
       Rejoindre notre espace
     </button>
   </div>
@@ -173,15 +167,13 @@ footer {
       Découvrez les informations et les ressources
       directement auprès des sources officielles.
     </p>
-    <a class="action"
-       href="https://minepi.com/"
+    <a class="action" href="https://minepi.com/"
        target="_blank" rel="noopener">
-       Site officiel Pi Network
+      Site officiel Pi Network
     </a>
-    <a class="action"
-       href="https://developers.minepi.com/"
+    <a class="action" href="https://developers.minepi.com/"
        target="_blank" rel="noopener">
-       Portail développeurs Pi
+      Portail développeurs Pi
     </a>
   </div>
 </section>
@@ -189,10 +181,7 @@ footer {
 <section id="communaute" class="page">
   <div class="card">
     <h2>Notre communauté</h2>
-    <p>
-      Bienvenue dans l'espace communautaire
-      de PI CONNECT.
-    </p>
+    <p>Bienvenue dans l'espace communautaire de PI CONNECT.</p>
 
     <form onsubmit="rejoindre(event)">
       <label for="pseudo">Votre pseudonyme</label>
@@ -210,13 +199,11 @@ footer {
       </button>
     </form>
 
-    <p id="confirmation" class="notice"
-       style="display:none"></p>
+    <p id="confirmation" class="notice" style="display:none"></p>
 
     <p class="notice">
-      Démonstration : votre présentation n'est pas
-      envoyée à un serveur. Un système communautaire
-      partagé sera ajouté ultérieurement.
+      Votre présentation est actuellement une démonstration locale.
+      La publication partagée sera ajoutée ultérieurement.
     </p>
   </div>
 </section>
@@ -225,20 +212,16 @@ footer {
   <div class="card">
     <h2>Actualités et informations</h2>
     <p>
-      Retrouvez les informations officielles
-      concernant l'écosystème Pi Network.
+      Retrouvez les informations officielles concernant
+      l'écosystème Pi Network.
     </p>
-
-    <a class="action"
-       href="https://minepi.com/blog/"
+    <a class="action" href="https://minepi.com/blog/"
        target="_blank" rel="noopener">
-       Consulter le blog officiel
+      Consulter le blog officiel
     </a>
-
-    <a class="action"
-       href="https://minepi.com/"
+    <a class="action" href="https://minepi.com/"
        target="_blank" rel="noopener">
-       En savoir plus
+      En savoir plus
     </a>
   </div>
 </section>
@@ -282,33 +265,29 @@ function rejoindre(event) {
     "Elle n'a pas encore été publiée en ligne.";
 
   confirmation.style.display = 'block';
-
   event.target.reset();
 }
 </script>
 
+<!-- CONFIGURATION FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDcY5KLE-D-HAR5F6o17KiKVhrP2EH0Z9M",
+  authDomain: "pi-connect-f2259.firebaseapp.com",
+  projectId: "pi-connect-f2259",
+  storageBucket: "pi-connect-f2259.firebasestorage.app",
+  messagingSenderId: "509918122076",
+  appId: "1:509918122076:web:3eadcf274d24698e901699"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+console.log("PI CONNECT : Firebase Authentication est initialisé.");
+</script>
+
 </body>
 </html>
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyDcY5KLE-D-HAR5F6o17KiKVhrP2EH0Z9M",
-    authDomain: "pi-connect-f2259.firebaseapp.com",
-    projectId: "pi-connect-f2259",
-    storageBucket: "pi-connect-f2259.firebasestorage.app",
-    messagingSenderId: "509918122076",
-    appId: "1:509918122076:web:3eadcf274d24698e901699",
-    measurementId: "G-WXQW26960K"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
