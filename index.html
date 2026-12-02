@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,116 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#34216b">
 <title>PI CONNECT</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2efff;
-  color: #24164b;
-}
-
-header {
-  background: #34216b;
-  color: white;
-  text-align: center;
-  padding: 28px 12px;
-}
-
-.logo {
-  color: #f5b82e;
-  font-size: 34px;
-  font-weight: bold;
-}
-
-header p { margin-bottom: 0; }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 7px;
-  padding: 12px 5px;
-  background: #24164b;
-}
-
-nav button {
-  background: transparent;
-  color: white;
-  border: 1px solid #7662a8;
-  padding: 10px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-nav button:hover {
-  background: #f5b82e;
-  color: #24164b;
-}
-
-main {
-  max-width: 700px;
-  margin: auto;
-  padding: 18px;
-}
-
-.page { display: none; }
-.page.active { display: block; }
-
-.card {
-  background: white;
-  padding: 23px;
-  margin: 15px 0;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #0001;
-}
-
-h2 { color: #34216b; }
-
-.action {
-  display: inline-block;
-  background: #f5b82e;
-  color: #24164b;
-  text-decoration: none;
-  border: none;
-  padding: 13px 18px;
-  margin: 6px 3px;
-  border-radius: 9px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-input, textarea {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin: 12px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-.notice {
-  background: #f2efff;
-  padding: 13px;
-  border-radius: 9px;
-  line-height: 1.6;
-}
-
-footer {
-  background: #34216b;
-  color: white;
-  text-align: center;
-  padding: 22px;
-  margin-top: 25px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2efff;color:#24164b}
+header{background:#34216b;color:white;text-align:center;padding:25px 12px}
+.logo{color:#f5b82e;font-size:34px;font-weight:bold}
+header p{margin-bottom:0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:12px 5px;background:#24164b}
+nav button{background:transparent;color:white;border:1px solid #7662a8;padding:10px 12px;border-radius:8px;cursor:pointer}
+nav button:hover,nav button:focus{background:#f5b82e;color:#24164b}
+main{max-width:700px;margin:auto;padding:18px}
+.page{display:none}.page.active{display:block}
+.card{background:white;padding:22px;margin:15px 0;border-radius:15px;box-shadow:0 3px 12px #0001}
+h2{color:#34216b}
+.action{display:inline-block;background:#f5b82e;color:#24164b;text-decoration:none;border:0;padding:13px 18px;margin:6px 3px;border-radius:9px;font-weight:bold;cursor:pointer}
+.action:disabled{opacity:.6;cursor:not-allowed}
+input,textarea{display:block;width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+label{font-weight:bold;font-size:14px}
+.notice{background:#f2efff;padding:13px;border-radius:9px;line-height:1.6}
+.status{padding:11px;border-radius:8px;background:#f2efff;margin:10px 0;line-height:1.5}
+.post{border:1px solid #e5def7;padding:14px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+.post p{white-space:pre-wrap;line-height:1.5}
+.muted{color:#71698a;font-size:13px}
+.hidden{display:none!important}
+footer{background:#34216b;color:white;text-align:center;padding:22px;margin-top:25px}
+a{color:#34216b}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">π PI CONNECT</div>
   <h2 style="color:white">Bienvenue dans notre écosystème</h2>
@@ -123,109 +40,114 @@ footer {
 </header>
 
 <nav>
-  <button onclick="showPage('accueil')">Accueil</button>
-  <button onclick="showPage('decouvrir')">Découvrir Pi</button>
-  <button onclick="showPage('communaute')">Communauté</button>
-  <button onclick="showPage('actualites')">Actualités</button>
+  <button type="button" onclick="showPage('accueil')">Accueil</button>
+  <button type="button" onclick="showPage('decouvrir')">Découvrir Pi</button>
+  <button type="button" onclick="showPage('compte')">Mon compte</button>
+  <button type="button" onclick="showPage('communaute')">Communauté</button>
+  <button type="button" onclick="showPage('actualites')">Actualités</button>
 </nav>
 
 <main>
-
 <section id="accueil" class="page active">
   <div class="card" style="text-align:center">
     <h2>Bienvenue sur PI CONNECT</h2>
-    <p>
-      Une plateforme communautaire destinée
-      aux utilisateurs de Pi Network.
-    </p>
-    <button class="action" onclick="showPage('decouvrir')">
-      Découvrir Pi Network
-    </button>
-    <button class="action" onclick="showPage('communaute')">
-      Rejoindre notre espace
-    </button>
+    <p>Une plateforme communautaire destinée aux utilisateurs de Pi Network.</p>
+    <button class="action" type="button" onclick="showPage('decouvrir')">Découvrir Pi Network</button>
+    <button class="action" type="button" onclick="showPage('communaute')">Rejoindre notre espace</button>
   </div>
-
   <div class="card">
     <h2>Notre vision</h2>
-    <p>
-      Rassembler les Pioneers, partager les connaissances
-      et contribuer au développement de notre communauté.
-    </p>
+    <p>Rassembler les Pioneers, partager les connaissances et contribuer au développement de notre communauté.</p>
+  </div>
+  <div class="card">
+    <h2>Commencer</h2>
+    <p>Créez votre compte PI CONNECT pour participer aux échanges de la communauté.</p>
+    <button class="action" type="button" onclick="showPage('compte')">Créer mon compte</button>
   </div>
 </section>
 
 <section id="decouvrir" class="page">
   <div class="card">
     <h2>Découvrir Pi Network</h2>
-    <p>
-      Pi Network est un projet de cryptomonnaie
-      qui développe un écosystème accessible
-      depuis les appareils mobiles.
-    </p>
-    <p>
-      Découvrez les informations et les ressources
-      directement auprès des sources officielles.
-    </p>
-    <a class="action" href="https://minepi.com/"
-       target="_blank" rel="noopener">
-      Site officiel Pi Network
-    </a>
-    <a class="action" href="https://developers.minepi.com/"
-       target="_blank" rel="noopener">
-      Portail développeurs Pi
-    </a>
+    <p>Pi Network est un projet de cryptomonnaie qui développe un écosystème accessible depuis les appareils mobiles.</p>
+    <p>Consultez les informations et ressources directement auprès des sources officielles.</p>
+    <a class="action" href="https://minepi.com/" target="_blank" rel="noopener">Site officiel Pi Network</a>
+    <a class="action" href="https://developers.minepi.com/" target="_blank" rel="noopener">Portail développeurs Pi</a>
+  </div>
+  <div class="card">
+    <h2>Une communauté indépendante</h2>
+    <p>PI CONNECT est un projet communautaire indépendant. Il n'est ni officiel ni affilié à Pi Network.</p>
+  </div>
+</section>
+
+<section id="compte" class="page">
+  <div class="card">
+    <h2>Mon compte PI CONNECT</h2>
+    <p id="authStatus" class="status">Vérification de la connexion...</p>
+    <div id="authForms">
+      <h3>Créer un compte</h3>
+      <form id="registerForm">
+        <label for="registerPseudo">Votre pseudonyme</label>
+        <input id="registerPseudo" type="text" maxlength="30" placeholder="Ex. PioneerKananga" required>
+        <label for="registerEmail">Adresse e-mail</label>
+        <input id="registerEmail" type="email" autocomplete="email" placeholder="Votre e-mail" required>
+        <label for="registerPassword">Mot de passe (6 caractères minimum)</label>
+        <input id="registerPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Créer un mot de passe" required>
+        <button class="action" id="registerButton" type="submit">Créer mon compte</button>
+      </form>
+      <hr>
+      <h3>Déjà membre ? Connexion</h3>
+      <form id="loginForm">
+        <label for="loginEmail">Adresse e-mail</label>
+        <input id="loginEmail" type="email" autocomplete="email" placeholder="Votre e-mail" required>
+        <label for="loginPassword">Mot de passe</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+        <button class="action" id="loginButton" type="submit">Se connecter</button>
+      </form>
+      <button class="action" id="googleButton" type="button">Continuer avec Google</button>
+    </div>
+    <div id="accountInfo" class="hidden">
+      <p>Vous êtes connecté à PI CONNECT.</p>
+      <p><strong>Pseudonyme :</strong> <span id="accountPseudo"></span></p>
+      <p><strong>E-mail :</strong> <span id="accountEmail"></span></p>
+      <button class="action" id="logoutButton" type="button">Se déconnecter</button>
+    </div>
+    <p id="authMessage" class="status" role="status" aria-live="polite">Vos identifiants PI CONNECT sont distincts de votre portefeuille Pi. Ne communiquez jamais votre phrase secrète Pi.</p>
   </div>
 </section>
 
 <section id="communaute" class="page">
   <div class="card">
     <h2>Notre communauté</h2>
-    <p>Bienvenue dans l'espace communautaire de PI CONNECT.</p>
-
-    <form onsubmit="rejoindre(event)">
-      <label for="pseudo">Votre pseudonyme</label>
-      <input id="pseudo" type="text"
-        placeholder="Entrez votre pseudonyme"
-        required maxlength="30">
-
-      <label for="message">Votre message</label>
-      <textarea id="message" rows="3"
-        placeholder="Présentez-vous à la communauté"
-        required maxlength="300"></textarea>
-
-      <button class="action" type="submit">
-        Envoyer ma présentation
-      </button>
-    </form>
-
-    <p id="confirmation" class="notice" style="display:none"></p>
-
-    <p class="notice">
-      Votre présentation est actuellement une démonstration locale.
-      La publication partagée sera ajoutée ultérieurement.
-    </p>
+    <p>Partagez une idée, une question ou présentez-vous aux autres Pioneers.</p>
+    <div id="publicationArea" class="hidden">
+      <form id="publicationForm">
+        <label for="publicationPseudo">Votre pseudonyme</label>
+        <input id="publicationPseudo" type="text" maxlength="30" required>
+        <label for="publicationMessage">Votre message</label>
+        <textarea id="publicationMessage" rows="4" maxlength="300" placeholder="Écrivez votre message (300 caractères maximum)" required></textarea>
+        <button class="action" id="publishButton" type="submit">Publier mon message</button>
+      </form>
+    </div>
+    <div id="loginRequired" class="notice">
+      Pour publier un message, veuillez d'abord <button class="action" type="button" onclick="showPage('compte')">vous connecter</button>.
+    </div>
+    <p id="communityMessage" class="status" role="status" aria-live="polite">Chargement de la communauté...</p>
+  </div>
+  <div class="card">
+    <h2>Publications des Pioneers</h2>
+    <div id="publications"><p class="muted">Les publications apparaîtront ici.</p></div>
   </div>
 </section>
 
 <section id="actualites" class="page">
   <div class="card">
     <h2>Actualités et informations</h2>
-    <p>
-      Retrouvez les informations officielles concernant
-      l'écosystème Pi Network.
-    </p>
-    <a class="action" href="https://minepi.com/blog/"
-       target="_blank" rel="noopener">
-      Consulter le blog officiel
-    </a>
-    <a class="action" href="https://minepi.com/"
-       target="_blank" rel="noopener">
-      En savoir plus
-    </a>
+    <p>Retrouvez les annonces et informations de l'écosystème Pi Network auprès des sources officielles.</p>
+    <a class="action" href="https://minepi.com/blog/" target="_blank" rel="noopener">Consulter le blog officiel</a>
+    <a class="action" href="https://minepi.com/" target="_blank" rel="noopener">En savoir plus</a>
   </div>
 </section>
-
 </main>
 
 <footer>
@@ -240,42 +162,28 @@ function showPage(pageId) {
   document.querySelectorAll('.page').forEach(function(page) {
     page.classList.remove('active');
   });
-
   const selected = document.getElementById(pageId);
-
   if (selected) {
     selected.classList.add('active');
     window.scrollTo(0, 0);
   }
 }
-
-function rejoindre(event) {
-  event.preventDefault();
-
-  const pseudo = document.getElementById('pseudo').value.trim();
-  const message = document.getElementById('message').value.trim();
-
-  if (!pseudo || !message) return;
-
-  const confirmation = document.getElementById('confirmation');
-
-  confirmation.textContent =
-    "Merci " + pseudo +
-    " ! Votre présentation a été préparée. " +
-    "Elle n'a pas encore été publiée en ligne.";
-
-  confirmation.style.display = 'block';
-  event.target.reset();
-}
 </script>
 
-<!-- CONFIGURATION FIREBASE -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore, collection, addDoc, query, orderBy, limit,
+  onSnapshot, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDcY5KLE-D-HAR5F6o17KiKVhrP2EH0Z9M",
+  apiKey: "AIzaSyDcY5KLE-D-H5F6o17KiKVhrP2EH0Z9M",
   authDomain: "pi-connect-f2259.firebaseapp.com",
   projectId: "pi-connect-f2259",
   storageBucket: "pi-connect-f2259.firebasestorage.app",
@@ -285,9 +193,185 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
 
-console.log("PI CONNECT : Firebase Authentication est initialisé.");
+const byId = (id) => document.getElementById(id);
+let currentUser = null;
+let stopPublicationsListener = null;
+
+function showMessage(id, message) {
+  byId(id).textContent = message;
+}
+function friendlyError(error) {
+  const messages = {
+    "auth/email-already-in-use": "Cette adresse e-mail possède déjà un compte.",
+    "auth/invalid-email": "L'adresse e-mail n'est pas valide.",
+    "auth/weak-password": "Le mot de passe doit contenir au moins 6 caractères.",
+    "auth/invalid-credential": "E-mail ou mot de passe incorrect.",
+    "auth/user-not-found": "Aucun compte ne correspond à cette adresse.",
+    "auth/wrong-password": "Mot de passe incorrect.",
+    "auth/popup-closed-by-user": "La fenêtre Google a été fermée avant la connexion.",
+    "auth/unauthorized-domain": "Ce domaine n'est pas autorisé dans Firebase Authentication.",
+    "permission-denied": "Accès refusé par les règles Firestore. Vérifiez les règles de la collection publications."
+  };
+  return messages[error.code] || ("Une erreur est survenue : " + (error.message || error.code || "réessayez."));
+}
+
+byId("registerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const pseudo = byId("registerPseudo").value.trim();
+  const email = byId("registerEmail").value.trim();
+  const password = byId("registerPassword").value;
+  if (!pseudo || pseudo.length > 30) {
+    showMessage("authMessage", "Choisissez un pseudonyme de 1 à 30 caractères.");
+    return;
+  }
+  byId("registerButton").disabled = true;
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(result.user, { displayName: pseudo });
+    showMessage("authMessage", "Votre compte PI CONNECT a été créé avec succès.");
+    byId("registerForm").reset();
+  } catch (error) {
+    showMessage("authMessage", friendlyError(error));
+  } finally {
+    byId("registerButton").disabled = false;
+  }
+});
+
+byId("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  byId("loginButton").disabled = true;
+  try {
+    await signInWithEmailAndPassword(
+      auth, byId("loginEmail").value.trim(), byId("loginPassword").value
+    );
+    showMessage("authMessage", "Connexion réussie.");
+    byId("loginForm").reset();
+  } catch (error) {
+    showMessage("authMessage", friendlyError(error));
+  } finally {
+    byId("loginButton").disabled = false;
+  }
+});
+
+byId("googleButton").addEventListener("click", async () => {
+  byId("googleButton").disabled = true;
+  try {
+    await signInWithPopup(auth, googleProvider);
+    showMessage("authMessage", "Connexion Google réussie.");
+  } catch (error) {
+    showMessage("authMessage", friendlyError(error));
+  } finally {
+    byId("googleButton").disabled = false;
+  }
+});
+
+byId("logoutButton").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    showMessage("authMessage", "Vous êtes déconnecté.");
+  } catch (error) {
+    showMessage("authMessage", friendlyError(error));
+  }
+});
+
+byId("publicationForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!currentUser) {
+    showMessage("communityMessage", "Connectez-vous avant de publier.");
+    return;
+  }
+  const pseudo = byId("publicationPseudo").value.trim();
+  const message = byId("publicationMessage").value.trim();
+  if (!pseudo || pseudo.length > 30 || !message || message.length > 300) {
+    showMessage("communityMessage", "Vérifiez votre pseudonyme et votre message (300 caractères maximum).");
+    return;
+  }
+  byId("publishButton").disabled = true;
+  try {
+    await addDoc(collection(db, "publications"), {
+      uid: currentUser.uid,
+      pseudo: pseudo,
+      message: message,
+      createdAt: serverTimestamp()
+    });
+    byId("publicationMessage").value = "";
+    showMessage("communityMessage", "Votre message a été publié dans la communauté.");
+  } catch (error) {
+    showMessage("communityMessage", friendlyError(error));
+  } finally {
+    byId("publishButton").disabled = false;
+  }
+});
+
+function startPublicationsListener() {
+  if (stopPublicationsListener) stopPublicationsListener();
+  const publicationsQuery = query(
+    collection(db, "publications"),
+    orderBy("createdAt", "desc"),
+    limit(50)
+  );
+  stopPublicationsListener = onSnapshot(publicationsQuery, (snapshot) => {
+    const container = byId("publications");
+    container.replaceChildren();
+    if (snapshot.empty) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "Aucune publication pour le moment. Soyez le premier à partager un message !";
+      container.appendChild(empty);
+      return;
+    }
+    snapshot.forEach((publication) => {
+      const data = publication.data();
+      const article = document.createElement("article");
+      article.className = "post";
+      const author = document.createElement("strong");
+      author.textContent = data.pseudo || "Pioneer";
+      const date = document.createElement("div");
+      date.className = "muted";
+      date.textContent = data.createdAt && data.createdAt.toDate
+        ? data.createdAt.toDate().toLocaleString("fr-FR")
+        : "Publication récente";
+      const content = document.createElement("p");
+      content.textContent = data.message || "";
+      article.append(author, date, content);
+      container.appendChild(article);
+    });
+  }, (error) => {
+    showMessage("communityMessage", friendlyError(error));
+  });
+}
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  byId("authForms").classList.toggle("hidden", !!user);
+  byId("accountInfo").classList.toggle("hidden", !user);
+  byId("publicationArea").classList.toggle("hidden", !user);
+  byId("loginRequired").classList.toggle("hidden", !!user);
+  byId("authStatus").textContent = user
+    ? "Vous êtes connecté à PI CONNECT."
+    : "Vous n'êtes pas encore connecté.";
+  if (user) {
+    byId("accountPseudo").textContent = user.displayName || "Pioneer";
+    byId("accountEmail").textContent = user.email || "";
+    byId("publicationPseudo").value = user.displayName || "Pioneer";
+    startPublicationsListener();
+  } else {
+    byId("accountPseudo").textContent = "";
+    byId("accountEmail").textContent = "";
+    if (stopPublicationsListener) {
+      stopPublicationsListener();
+      stopPublicationsListener = null;
+    }
+    byId("publications").replaceChildren();
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "Connectez-vous pour consulter les publications de la communauté.";
+    byId("publications").appendChild(note);
+  }
+});
 </script>
-
 </body>
 </html>
